@@ -1,0 +1,1 @@
+ALTER TABLE "tables" ADD CONSTRAINT "tables_table_number_unique" UNIQUE("table_number");

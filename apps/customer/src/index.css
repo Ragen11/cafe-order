@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-kopi: #5c3b26;
+  --color-kertas: #fcfaf7;
+  --color-tinta: #2a1d17;
+  --color-susu: #f1e9e1;
+  --color-debu: #7a6a60;
+  --color-garis: #e6dcd2;
+  --color-bahaya: #9f2d20;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-susu);
+    color: var(--color-tinta);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-kopi);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+dialog.sheet[open] {
+  animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open] {
+    animation: none;
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  animation: steam-rise 3.2s ease-in-out infinite;
+}
+
+.steam-wisp-late {
+  animation-delay: 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-wisp {
+    animation: none;
+    opacity: 0.7;
+  }
+}

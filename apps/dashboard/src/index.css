@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-kopi: #5c3b26;
+  --color-kertas: #fcfaf7;
+  --color-tinta: #2a1d17;
+  --color-susu: #f1e9e1;
+  --color-debu: #7a6a60;
+  --color-garis: #e6dcd2;
+  --color-bahaya: #9f2d20;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-kertas);
+    color: var(--color-tinta);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-kopi);
+    outline-offset: 2px;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
